@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBF Teknoloji | Hakkımızda</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Vektörel İkonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS STİLLERİ -->
+    <style>
+        :root {
+            --bg-color: #F8FAF8;
+            --text-main: #1E2522;
+            --text-muted: #5C6B63;
+            --accent-color: #2D5A27;
+            --accent-hover: #1F401B;
+            --light-green: #258E58;
+            --border-color: #E2E8E5;
+            --footer-bg: #FFFFFF;
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: #FFFFFF;
+        }
+
+        .site-logo-img {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
+            background: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #FFFFFF !important;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            padding: 6px 0;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #4ADE80;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* ABOUT US DROPDOWN MENÜ */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(15, 23, 22, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 8px 0;
+            min-width: 260px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+            list-style: none;
+            z-index: 1100;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 20px;
+            color: #E2E8F0 !important;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-shadow: none;
+            white-space: nowrap;
+            transition: color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .dropdown-menu li a::after {
+            display: none;
+        }
+
+        .dropdown-menu li a:hover {
+            color: #4ADE80 !important;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* --- BAYRAKLI DİL SEÇİMİ --- */
+        .lang-dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .btn-lang-trigger {
+            padding: 7px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(6px);
+            color: #FFFFFF;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-lang-trigger:hover {
+            border-color: #000000;
+            color: #ffffff;
+        }
+
+        .flag-icon {
+            width: 18px;
+            height: 13px;
+            border-radius: 2px;
+            object-fit: cover;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .lang-arrow {
+            color: #FFFFFF;
+            font-size: 0.65rem;
+            transition: transform 0.2s ease;
+        }
+
+        .lang-dropdown-wrapper:hover .lang-arrow {
+            transform: rotate(180deg);
+        }
+
+        .lang-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 90px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+        }
+
+        .lang-dropdown-wrapper:hover .lang-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .lang-option:hover {
+            background-color: rgba(45, 90, 39, 0.08);
+            color: var(--accent-color);
+        }
+
+        /* ==========================================
+   PAGE WRAPPER & SAHNE 1: HERO WHO WE ARE
+   ========================================== */
+        .page-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            margin: 100px auto 60px auto;
+            padding: 0 4%;
+        }
+
+        .hero-who-section {
+            width: 100%;
+            min-height: 80vh;
+            background: radial-gradient(circle at 0% 0%, rgba(5, 150, 105, 0.12) 0%, #ffffff 60%);
+            border-radius: 36px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.08);
+            margin-bottom: 80px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            min-height: 80vh;
+            align-items: stretch;
+        }
+
+        .hero-content {
+            padding: 60px 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .hero-badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #064e3b;
+            background: #a7f3d0;
+            border: 2px solid #34d399;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.2);
+        }
+
+        .pulsing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #047857;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #047857;
+        }
+
+        .main-title {
+            font-size: 4.2rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            letter-spacing: -2px;
+            color: #020617;
+        }
+
+        .green-text {
+            color: #059669;
+            text-shadow: 0 2px 12px rgba(5, 150, 105, 0.25);
+        }
+
+        .user-text-area {
+            max-width: 540px;
+        }
+
+        .user-text-area .lead-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            letter-spacing: -0.3px;
+        }
+
+        .user-text-area p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .hero-visual {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-visual:hover img {
+            transform: scale(1.06);
+        }
+
+        /* ==========================================
+   SAHNE 2: 3'LÜ DEV KARTLAR SECTION
+   ========================================== */
+        .cards-section {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .dev-card {
+            display: flex;
+            flex-direction: column;
+            height: 620px;
+            border-radius: 30px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        .dev-card:hover {
+            transform: translateY(-12px);
+            border-color: #34d399;
+            box-shadow: 0 30px 60px -15px rgba(5, 150, 105, 0.15);
+        }
+
+        .card-img-wrapper {
+            height: 58%;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dev-card:hover .card-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .card-body {
+            height: 42%;
+            padding: 28px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg,
+                    #064e3b 0%,
+                    #047857 50%,
+                    #10b981 100%);
+            color: #ffffff;
+        }
+
+        .category-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            color: #a7f3d0;
+        }
+
+        .card-body h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 4px 0;
+            color: #ffffff;
+        }
+
+        .card-body p {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #ffffff;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            transition: gap 0.3s ease, color 0.3s ease;
+        }
+
+        .dev-card:hover .card-footer {
+            gap: 14px;
+            color: #a7f3d0;
+        }
+
+        /* SCROLL ANİMASYONU */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+   FOOTER
+   ========================================================================== */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background-color: var(--footer-bg);
+            padding: 60px 0 30px 0;
+            margin-top: auto;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            text-decoration: none;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links-list a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .footer-links-list a:hover {
+            color: #4ADE80 !important;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .contact-icon-fa {
+            font-size: 1.15rem;
+            color: #1f9f4e;
+            margin-top: 3px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-text strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 0.82rem;
+            margin-bottom: 2px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        .footer-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-sublinks {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-sublinks a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .footer-sublinks a:hover {
+            color: #000000 !important;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 50px 30px;
+            }
+
+            .hero-visual {
+                height: 450px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .main-title {
+                font-size: 3.2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dev-card {
+                height: 560px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVİGASYON ÇUBUĞU (NAVBAR) -->
+    <header>
+        <div class="nav-container">
+            <a href="ebf_home.html" class="logo">
+                <img src="images/logo.png" alt="EBF Logo" class="site-logo-img">
+                <span id="logoText">EBF TEKNOLOJİ</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="ebf_home.html" id="navHome">Anasayfa</a></li>
+                <li><a href="ebf_products.html" id="navProducts">Ürünlerimiz</a></li>
+
+                <!-- HAKKIMIZDA DROPDOWN MENÜ -->
+                <li class="nav-item">
+                    <a href="ebf_about.html" id="navAbout" class="active">Hakkımızda</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="ebf_SGI.html" id="subAbout1">Sustainable Grid Integration</a></li>
+                        <li><a href="ebf_EET.html" id="subAbout2">Expert Engineering Team</a></li>
+                        <li><a href="ebf_AHD.html" id="subAbout3">Advanced Hardware Design</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="ebf_contact.html" id="navContact">İletişim</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="lang-dropdown-wrapper">
+                    <button class="btn-lang-trigger" id="currentLangBtn">
+                        <img src="https://flagcdn.com/w40/tr.png" id="currentFlag" class="flag-icon" alt="TR">
+                        <span id="currentLangText">TR</span>
+                        <span class="lang-arrow">▼</span>
+                    </button>
+                    <div class="lang-dropdown-menu">
+                        <button class="lang-option" onclick="setLanguage('TR')">
+                            <img src="https://flagcdn.com/w40/tr.png" class="flag-icon" alt="TR"> TR
+                        </button>
+                        <button class="lang-option" onclick="setLanguage('EN')">
+                            <img src="https://flagcdn.com/w40/us.png" class="flag-icon" alt="EN"> EN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- SAHNE 1: BIZ KIMIZ? -->
+        <section class="hero-who-section">
+            <div class="hero-grid">
+
+                <div class="hero-content">
+                    <div class="hero-badge-tag">
+                        <span class="pulsing-dot"></span>
+                        <span id="heroBadge">KÜRESEL ALTYAPI VE SİSTEMLER</span>
+                    </div>
+
+                    <h1 class="main-title">
+                        <span id="titleWho">BİZ</span>
+                        <span class="green-text" id="titleWe">KİMİZ</span>
+                        <span id="titleAre">?</span>
+                    </h1>
+
+                    <div class="user-text-area">
+                        <p class="lead-text" id="leadText">Altyapı ve mühendislik uzmanlarıyla tanışın.</p>
+                        <p id="aboutMainParagraph">
+                            EBF Teknoloji; elektrik dağıtım şebekeleri ve yüksek gerilim tesisleri için yenilikçi Ar-Ge
+                            çözümleri, ileri düzey mikroelektronik sistemler ve uçtan uca mühendislik hizmetleri
+                            sunmaktadır. Saha deneyimimizi güçlü akademik altyapımızla birleştirerek geleceğin enerji
+                            altyapısını bugünden inşa ediyoruz.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <img src="images/ebf13.png" alt="EBF Headquarters">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SAHNE 2: 3 KARTLI SECTION -->
+        <section class="cards-section">
+            <div class="cards-wrapper-box reveal">
+                <div class="cards-grid">
+
+                    <a href="ebf_SGI.html" class="dev-card"
+                        style="text-decoration: none; color: inherit; display: block;">
+                        <div class="card-img-wrapper">
+                            <img src="images/ebf17.png" alt="Sustainable Grid">
+                        </div>
+                        <div class="card-body">
+                            <span class="category-tag" id="cardTag3">YENİLENEBİLİR ENERJİ</span>
+                            <h3 id="cardTitle3">Sürdürülebilir Şebeke Entegrasyonu</h3>
+                            <p id="cardDesc3">Yenilenebilir enerji projelerinin modern elektrik altyapısına güvenli,
+                                verimli ve sürdürülebilir entegrasyonu için çözümler sunuyoruz.</p>
+                            <div class="card-footer">
+                                <span class="learn-more-btn">Detaylı Bilgi</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="ebf_EET.html" class="dev-card"
+                        style="text-decoration: none; color: inherit; display: block;">
+                        <div class="card-img-wrapper">
+                            <img src="images/AES-1image.jpg" alt="Engineering Team">
+                        </div>
+                        <div class="card-body">
+                            <span class="category-tag" id="cardTag2">SAHA VE DEVREYE ALMA</span>
+                            <h3 id="cardTitle2">Uzman Mühendislik Kadrosu</h3>
+                            <p id="cardDesc2">Yüksek gerilim tesislerinde ve kontrol panolarında test, analiz ve sistem
+                                entegrasyonu süreçlerini doğrudan sahada yönetiyoruz.</p>
+                            <div class="card-footer">
+                                <span class="learn-more-btn">Detaylı Bilgi</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="ebf_AHD.html" class="dev-card"
+                        style="text-decoration: none; color: inherit; display: block;">
+                        <div class="card-img-wrapper">
+                            <img src="images/ebf12.png" alt="Hardware Design">
+                        </div>
+                        <div class="card-body">
+                            <span class="category-tag" id="cardTag1">LABORATUVAR</span>
+                            <h3 id="cardTitle1">İleri Düzey Donanım Tasarımı</h3>
+                            <p id="cardDesc1">PCB kart tasarımından mikroişlemci entegrasyonuna kadar tüm elektronik
+                                sistemleri kendi bünyemizde sıfırdan geliştiriyoruz.</p>
+                            <div class="card-footer">
+                                <span class="learn-more-btn">Detaylı Bilgi</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="ebf_home.html" class="footer-logo">
+                    <img src="images/logo.png" alt="EBF Logo" class="site-logo-img">
+                    <span id="footerLogoText">EBF TEKNOLOJİ</span>
+                </a>
+                <p id="footerBrandText">Elektrik dağıtım şebekelerinde akıllı izleme, koruma altyapısı ve ileri düzey
+                    mühendislik çözümleri geliştiren yerli teknoloji girişimi.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-title" id="footerLinksTitle">Hızlı Menü</h4>
+                <ul class="footer-links-list">
+                    <li><a href="ebf_home.html" class="foot-home">Anasayfa</a></li>
+                    <li><a href="ebf_products.html" class="foot-products">Ürünlerimiz</a></li>
+                    <li><a href="ebf_about.html" class="foot-about">Hakkımızda</a></li>
+                    <li><a href="ebf_contact.html" class="foot-contact">İletişim</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title" id="footerContactTitle">İletişim & Konum</h4>
+                <div class="footer-contact-info">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot contact-icon-fa"></i>
+                        <div class="contact-text">
+                            <strong id="footerLabelAddr">Adres</strong>
+                            <span id="footerTextAddr">Kırıkkale Üniversitesi Teknokent, Kat: 2 No: 204, Kırıkkale /
+                                Türkiye</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone contact-icon-fa"></i>
+                        <div class="contact-text">
+                            <strong id="footerLabelPhone">Telefon</strong>
+                            <span>+90 (318) 222 00 11</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope contact-icon-fa"></i>
+                        <div class="contact-text">
+                            <strong id="footerLabelMail">E-Posta</strong>
+                            <span>info@ebfteknoloji.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <p>© 2026 EBF Teknoloji Ar-Ge ve Danışmanlık.</p>
+                <div class="footer-sublinks">
+                    <a href="#" id="footPrivacy">Gizlilik Politikası</a>
+                    <a href="#" id="footTerms">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT & DİL SİSTEMİ -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealCards = document.querySelectorAll(".reveal");
+
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15,
+            };
+
+            const cardObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add("active");
+                        }, index * 150);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealCards.forEach((card) => {
+                cardObserver.observe(card);
+            });
+
+            setLanguage(currentLang);
+        });
+
+        let currentLang = localStorage.getItem('ebf_lang') || 'TR';
+
+        const flags = {
+            TR: "https://flagcdn.com/w40/tr.png",
+            EN: "https://flagcdn.com/w40/us.png"
+        };
+
+        const translations = {
+            TR: {
+                logo: "EBF TEKNOLOJİ",
+                footerLogoText: "EBF TEKNOLOJİ",
+                navHome: "Anasayfa", navProducts: "Ürünlerimiz", navAbout: "Hakkımızda", navContact: "İletişim",
+
+                subAbout1: "Sürdürülebilir Şebeke Entegrasyonu",
+                subAbout2: "Uzman Mühendislik Kadrosu",
+                subAbout3: "İleri Düzey Donanım Tasarımı",
+
+                heroBadge: "KÜRESEL ALTYAPI VE SİSTEMLER",
+                titleWho: "BİZ", titleWe: "KİMİZ", titleAre: "?",
+                leadText: "Altyapı ve mühendislik uzmanlarıyla tanışın.",
+                aboutMainParagraph: "EBF Teknoloji; elektrik dağıtım şebekeleri ve yüksek gerilim tesisleri için yenilikçi Ar-Ge çözümleri, ileri düzey mikroelektronik sistemler ve uçtan uca mühendislik hizmetleri sunmaktadır. Saha deneyimimizi güçlü akademik altyapımızla birleştirerek geleceğin enerji altyapısını bugünden inşa ediyoruz.",
+
+                cardTag1: "LABORATUVAR", cardTitle1: "İleri Düzey Donanım Tasarımı", cardDesc1: "PCB kart tasarımından mikroişlemci entegrasyonuna kadar tüm elektronik sistemleri kendi bünyemizde sıfırdan geliştiriyoruz.",
+                cardTag2: "SAHA VE DEVREYE ALMA", cardTitle2: "Uzman Mühendislik Kadrosu", cardDesc2: "Yüksek gerilim tesislerinde ve kontrol panolarında test, analiz ve sistem entegrasyonu süreçlerini doğrudan sahada yönetiyoruz.",
+                cardTag3: "YENİLENEBİLİR ENERJİ", cardTitle3: "Sürdürülebilir Şebeke Entegrasyonu", cardDesc3: "Yenilenebilir enerji projelerinin modern elektrik altyapısına güvenli, verimli ve sürdürülebilir entegrasyonu için çözümler sunuyoruz.",
+                learnMore: "Detaylı Bilgi",
+
+                footerBrandText: "Elektrik dağıtım şebekelerinde akıllı izleme, koruma altyapısı ve ileri düzey mühendislik çözümleri geliştiren yerli teknoloji girişimi.",
+                footerLinksTitle: "Hızlı Menü",
+                footerContactTitle: "İletişim & Konum",
+                footerLabelAddr: "Adres",
+                footerTextAddr: "Kırıkkale Üniversitesi Teknokent, Kat: 2 No: 204, Kırıkkale / Türkiye",
+                footerLabelPhone: "Telefon",
+                footerLabelMail: "E-Posta",
+                footPrivacy: "Gizlilik Politikası",
+                footTerms: "Kullanım Şartları"
+            },
+            EN: {
+                logo: "EBF TECHNOLOGY",
+                footerLogoText: "EBF TECHNOLOGY",
+                navHome: "Home", navProducts: "Products", navAbout: "About Us", navContact: "Contact",
+
+                subAbout1: "Sustainable Grid Integration",
+                subAbout2: "Expert Engineering Team",
+                subAbout3: "Advanced Hardware Design",
+
+                heroBadge: "GLOBAL INFRASTRUCTURE & SYSTEMS",
+                titleWho: "WHO", titleWe: "WE", titleAre: "ARE?",
+                leadText: "Meet the infrastructure & engineering specialists.",
+                aboutMainParagraph: "We combine cutting-edge research, hands-on field experience, and advanced micro-electronics to deliver end-to-end engineering excellence across modern electrical grids.",
+
+                cardTag1: "LABORATORY", cardTitle1: "Advanced Hardware Design", cardDesc1: "From PCB board design to microprocessor integration, we develop all electronic systems entirely in-house.",
+                cardTag2: "FIELD & COMMISSIONING", cardTag2: "Expert Engineering Team", cardDesc2: "We manage test, analysis, and system integration stages directly on-site at high-voltage facilities and control panels.",
+                cardTag3: "RENEWABLE ENERGY", cardTitle3: "Sustainable Grid Integration", cardDesc3: "We provide advanced engineering solutions for the safe, efficient, and sustainable integration of renewable energy projects.",
+                learnMore: "Learn more",
+
+                footerBrandText: "Domestic technology startup developing smart monitoring, protection infrastructure, and advanced engineering solutions for electricity distribution networks.",
+                footerLinksTitle: "Quick Links",
+                footerContactTitle: "Contact & Location",
+                footerLabelAddr: "Address",
+                footerTextAddr: "Kırıkkale University Technopark, Floor: 2 No: 204, Kirikkale / Turkey",
+                footerLabelPhone: "Phone",
+                footerLabelMail: "E-Mail",
+                footPrivacy: "Privacy Policy",
+                footTerms: "Terms of Use"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('ebf_lang', lang);
+
+            document.getElementById('currentLangText').textContent = lang;
+            document.getElementById('currentFlag').src = flags[lang];
+
+            document.getElementById('logoText').textContent = translations[currentLang].logo;
+            if (document.getElementById('footerLogoText')) {
+                document.getElementById('footerLogoText').textContent = translations[currentLang].footerLogoText;
+            }
+
+            document.getElementById('heroBadge').textContent = translations[currentLang].heroBadge;
+            document.getElementById('titleWho').textContent = translations[currentLang].titleWho;
+            document.getElementById('titleWe').textContent = translations[currentLang].titleWe;
+            document.getElementById('titleAre').textContent = translations[currentLang].titleAre;
+            document.getElementById('leadText').textContent = translations[currentLang].leadText;
+            document.getElementById('aboutMainParagraph').textContent = translations[currentLang].aboutMainParagraph;
+
+            document.getElementById('cardTag1').textContent = translations[currentLang].cardTag1;
+            document.getElementById('cardTitle1').textContent = translations[currentLang].cardTitle1;
+            document.getElementById('cardDesc1').textContent = translations[currentLang].cardDesc1;
+
+            document.getElementById('cardTag2').textContent = translations[currentLang].cardTag2;
+            document.getElementById('cardTitle2').textContent = translations[currentLang].cardTitle2;
+            document.getElementById('cardDesc2').textContent = translations[currentLang].cardDesc2;
+
+            document.getElementById('cardTag3').textContent = translations[currentLang].cardTag3;
+            document.getElementById('cardTitle3').textContent = translations[currentLang].cardTitle3;
+            document.getElementById('cardDesc3').textContent = translations[currentLang].cardDesc3;
+
+            document.querySelectorAll('.learn-more-btn').forEach(el => el.textContent = translations[currentLang].learnMore);
+
+            document.getElementById('navHome').textContent = translations[currentLang].navHome;
+            document.getElementById('navProducts').textContent = translations[currentLang].navProducts;
+            document.getElementById('navAbout').textContent = translations[currentLang].navAbout;
+            document.getElementById('navContact').textContent = translations[currentLang].navContact;
+
+            document.getElementById('subAbout1').textContent = translations[currentLang].subAbout1;
+            document.getElementById('subAbout2').textContent = translations[currentLang].subAbout2;
+            document.getElementById('subAbout3').textContent = translations[currentLang].subAbout3;
+
+            document.querySelectorAll('.foot-home').forEach(el => el.textContent = translations[currentLang].navHome);
+            document.querySelectorAll('.foot-products').forEach(el => el.textContent = translations[currentLang].navProducts);
+            document.querySelectorAll('.foot-about').forEach(el => el.textContent = translations[currentLang].navAbout);
+            document.querySelectorAll('.foot-contact').forEach(el => el.textContent = translations[currentLang].navContact);
+
+            document.getElementById('footerBrandText').textContent = translations[currentLang].footerBrandText;
+            document.getElementById('footerLinksTitle').textContent = translations[currentLang].footerLinksTitle;
+            document.getElementById('footerContactTitle').textContent = translations[currentLang].footerContactTitle;
+            document.getElementById('footerLabelAddr').textContent = translations[currentLang].footerLabelAddr;
+            document.getElementById('footerTextAddr').textContent = translations[currentLang].footerTextAddr;
+            document.getElementById('footerLabelPhone').textContent = translations[currentLang].footerLabelPhone;
+            document.getElementById('footerLabelMail').textContent = translations[currentLang].footerLabelMail;
+            document.getElementById('footPrivacy').textContent = translations[currentLang].footPrivacy;
+            document.getElementById('footTerms').textContent = translations[currentLang].footTerms;
+        }
+    </script>
+</body>
+
+</html>

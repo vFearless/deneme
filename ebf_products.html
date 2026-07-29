@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBF Teknoloji | Ürünlerimiz</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Vektörel İkonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Kodları -->
+    <style>
+:root {
+    --bg-color: #F8FAF8;          
+    --text-main: #1E2522;         
+    --text-muted: #5C6B63;        
+    --accent-color: #2D5A27;      
+    --accent-hover: #1F401B;      
+    --light-green: #258E58;
+    --card-bg: #FFFFFF;           
+    --border-color: #E2E8E5;      
+    --footer-bg: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- HEADER / NAVBAR --- */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+.site-logo-img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    background: transparent;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    padding: 6px 0;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #4ADE80;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* ABOUT US DROPDOWN MENÜ */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(15, 23, 22, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 8px 0;
+    min-width: 260px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    list-style: none;
+    z-index: 1100;
+}
+
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu li {
+    width: 100%;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 20px;
+    color: #E2E8F0 !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-shadow: none;
+    white-space: nowrap;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.dropdown-menu li a::after {
+    display: none;
+}
+
+.dropdown-menu li a:hover {
+    color: #4ADE80 !important;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* --- BAYRAKLI DİL SEÇİMİ --- */
+.lang-dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.btn-lang-trigger {
+    padding: 7px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .btn-lang-trigger:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+.flag-icon {
+    width: 18px;
+    height: 13px;
+    border-radius: 2px;
+    object-fit: cover;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.lang-arrow {
+    color: #FFFFFF;
+    font-size: 0.65rem;
+    transition: transform 0.2s ease;
+}
+
+.lang-dropdown-wrapper:hover .lang-arrow {
+    transform: rotate(180deg);
+}
+
+.lang-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 90px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.lang-dropdown-wrapper:hover .lang-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lang-option {
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-main);
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.lang-option:hover {
+    background-color: rgba(45, 90, 39, 0.08);
+    color: var(--accent-color);
+}
+
+/* PAGE HERO BANNER */
+.page-hero-section {
+    position: relative;
+    width: 100vw;
+    height: 60vh;
+    min-height: 480px;
+    overflow: hidden;
+    background-color: #050B14;
+    display: flex;
+    align-items: center;
+}
+
+.page-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.7);
+}
+
+.page-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 80px 24px 0 24px;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.page-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: #E2E8F0;
+    font-weight: 400;
+    max-width: 800px;
+    margin: 0 auto;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+/* ÜRÜNLER LİSTESİ */
+main {
+    flex: 1;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    width: 100%;
+}
+
+.products-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 60px;
+    row-gap: 60px;
+}
+
+.abb-card-wrapper {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(125deg, #10351D 0%, #2A7C32 50%, #DCE84E 100%);
+    border-radius: 12px;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    min-height: 320px;
+    padding: 18px;
+    box-shadow: 0 10px 28px rgba(16, 53, 29, 0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.abb-card-wrapper:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(16, 53, 29, 0.35);
+}
+
+.abb-card-image {
+    width: 58%;
+    height: 280px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.abb-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.abb-card-wrapper:hover .abb-card-image img {
+    transform: scale(1.06);
+}
+
+.abb-card-box {
+    position: absolute;
+    right: -20px;
+    width: 60%;
+    background: #FFFFFF;
+    padding: 24px 22px;
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.abb-accent-line {
+    width: 34px;
+    height: 4px;
+    background-color: var(--light-green);
+    margin-bottom: 12px;
+    border-radius: 2px;
+}
+
+.abb-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 8px;
+    line-height: 1.25;
+}
+
+.abb-card-text {
+    font-size: 0.85rem;
+    color: #444444;
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+.abb-card-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--light-green);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--light-green);
+    background-color: transparent;
+    text-decoration: none;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.abb-card-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: var(--light-green);
+    z-index: -1;
+    transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.abb-card-btn:hover {
+    color: #FFFFFF;
+    border-color: var(--light-green);
+}
+
+.abb-card-btn:hover::before { width: 100%; }
+
+.abb-card-btn .btn-arrow { transition: transform 0.25s ease; }
+.abb-card-btn:hover .btn-arrow { transform: translateX(3px); }
+
+/* FOOTER */
+footer {
+    border-top: 1px solid var(--border-color);
+    background-color: var(--footer-bg);
+    padding: 60px 0 30px 0;
+    margin-top: auto;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.footer-grid {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    text-decoration: none;
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+.footer-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-links-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links-list a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-links-list a:hover {
+    color: #4ADE80 !important;
+}
+
+.footer-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.contact-icon-fa {
+    font-size: 1.15rem;
+    color: #1f9f4e;
+    margin-top: 3px;
+    width: 20px;
+    text-align: center;
+}
+
+.contact-text strong {
+    display: block;
+    color: var(--text-main);
+    font-size: 0.82rem;
+    margin-bottom: 2px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: 30px;
+}
+
+.footer-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-sublinks {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-sublinks a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-sublinks a:hover {
+    color: #000000 !important;
+}
+
+@media (max-width: 1100px) {
+    main { padding: 40px 24px; }
+    .products-list {
+        grid-template-columns: 1fr;
+        row-gap: 40px;
+    }
+    .abb-card-box {
+        right: 0px;
+        width: 55%;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .page-title { font-size: 2.2rem; }
+    .page-hero-section { height: 50vh; min-height: 380px; }
+    .abb-card-wrapper {
+        flex-direction: column;
+        padding: 0;
+        min-height: auto;
+        background: transparent;
+        box-shadow: none;
+    }
+    .abb-card-image {
+        width: 100%;
+        height: 220px;
+        border-radius: 8px 8px 0 0;
+    }
+    .abb-card-box {
+        position: relative;
+        right: auto;
+        width: 100%;
+        padding: 20px;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        border: 1px solid var(--border-color);
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- NAVİGASYON ÇUBUĞU (NAVBAR) -->
+    <header>
+        <div class="nav-container">
+            <a href="ebf_home.html" class="logo">
+                <img src="images/logo.png" alt="EBF Logo" class="site-logo-img">
+                <span id="logoText">EBF TEKNOLOJİ</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="ebf_home.html" id="navHome">Anasayfa</a></li>
+                <li><a href="ebf_products.html" id="navProducts" class="active">Ürünlerimiz</a></li>
+                
+                <!-- HAKKIMIZDA DROPDOWN MENÜ -->
+                <li class="nav-item">
+                    <a href="ebf_about.html" id="navAbout">Hakkımızda</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="ebf_SGI.html" id="subAbout1">Sustainable Grid Integration</a></li>
+                        <li><a href="ebf_EET.html" id="subAbout2">Expert Engineering Team</a></li>
+                        <li><a href="ebf_AHD.html" id="subAbout3">Advanced Hardware Design</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="ebf_contact.html" id="navContact">İletişim</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="lang-dropdown-wrapper">
+                    <button class="btn-lang-trigger" id="currentLangBtn">
+                        <img src="https://flagcdn.com/w40/tr.png" id="currentFlag" class="flag-icon" alt="TR">
+                        <span id="currentLangText">TR</span>
+                        <span class="lang-arrow">▼</span>
+                    </button>
+                    <div class="lang-dropdown-menu">
+                        <button class="lang-option" onclick="setLanguage('TR')">
+                            <img src="https://flagcdn.com/w40/tr.png" class="flag-icon" alt="TR"> TR
+                        </button>
+                        <button class="lang-option" onclick="setLanguage('EN')">
+                            <img src="https://flagcdn.com/w40/us.png" class="flag-icon" alt="EN"> EN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER BÖLÜMÜ -->
+    <section class="page-hero-section">
+        <img src="images/ebf18.png" class="page-hero-bg" alt="EBF Teknoloji Ürün ve Çözümler">
+        <div class="page-hero-overlay"></div>
+        
+        <div class="page-hero-content">
+            <h1 class="page-title" id="pageHeroTitle">Ürünlerimiz ve Çözümlerimiz</h1>
+            <p class="page-subtitle" id="pageHeroSubtitle">Elektrik dağıtım şebekelerinde verimliliği, güvenliği ve sürdürülebilirliği artıran yenilikçi Ar-Ge teknolojilerimizi keşfedin.</p>
+        </div>
+    </section>
+
+    <!-- ÜRÜNLER LİSTESİ -->
+    <main>
+        <div class="products-list">
+            
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf4.png" alt="Havai Hat İzleme Sistemi">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-1">Havai Hat İzleme Sistemi</h2>
+                    <p class="abb-card-text card-desc-1">Akım ve gerilim sensörlü Havai Hat İzleme Sistemi, orta gerilim dağıtım hatları için tasarlanmış gelişmiş bir izleme çözümüdür.</p>
+                    <a href="products/product1.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf5.png" alt="Emniyet Butonu">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-2">Emniyet Butonu</h2>
+                    <p class="abb-card-text card-desc-2">Kesiciler için Emniyet Butonu, kesici manevraları sırasında riskleri azaltmak amacıyla tasarlanmış uzaktan kumanda cihazıdır.</p>
+                    <a href="products/product2.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf6.png" alt="Termokromik Kablo Klipsleri">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-3">Termokromik Kablo Klipsleri</h2>
+                    <p class="abb-card-text card-desc-3">Termokromik klipsler, elektrik kablolarındaki aşırı ısınmayı görsel olarak tespit etmeyi sağlar. Sıcaklık kritik seviyeye ulaştığında renk değiştirir.</p>
+                    <a href="products/product3.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf7.png" alt="VLF Test Sistemi">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-4">VLF Test Sistemi</h2>
+                    <p class="abb-card-text card-desc-4">Çok Düşük Frekans (VLF) Test Sistemi, yeraltı güç kablolarının teşhisi için tasarlanmış gelişmiş bir sistemdir.</p>
+                    <a href="products/product4.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf8.png" alt="Yeraltı Kablo Arıza Tespit Cihazı">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-5">Yeraltı Kablo Arıza Tespit Cihazı</h2>
+                    <p class="abb-card-text card-desc-5">Kablo Arıza Tespit Cihazı, orta gerilim yeraltı elektrik şebekelerindeki arızaların konumunu hassas bir şekilde belirlemek için geliştirilmiştir.</p>
+                    <a href="products/product5.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf9.png" alt="Akü Şarj Redresörü Yönetim Sistemi">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-6">Akü Şarj Redresörü Yönetim Sistemi</h2>
+                    <p class="abb-card-text card-desc-6">RYS-10, şebekelerde güvenilirliği, verimliliği ve izlemeyi artırmak için tasarlanmış yenilikçi bir Akü Şarj Redresörü Yönetim Sistemidir.</p>
+                    <a href="products/product6.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf10.png" alt="Polimer (Kompozit) Aksiyal Aydınlatma Direkleri">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-7">Polimer (Kompozit) Aksiyal Aydınlatma Direkleri</h2>
+                    <p class="abb-card-text card-desc-7">Polimer Aksiyal Direkler, bakım süresini %75 oranında azaltan hafif ve dayanıklı tasarımıyla sokak aydınlatmasında devrim yaratıyor.</p>
+                    <a href="products/product7.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="abb-card-wrapper">
+                <div class="abb-card-image">
+                    <img src="images/ebf11.png" alt="Polimerik (Kompozit) OG Sigorta">
+                </div>
+                <div class="abb-card-box">
+                    <div class="abb-accent-line"></div>
+                    <h2 class="abb-card-title card-title-8">Polimerik (Kompozit) OG Sigorta</h2>
+                    <p class="abb-card-text card-desc-8">Polimerik OG Sigorta, şebekeye gelişmiş elektriksel güvenlik, dayanıklılık ve sürdürülebilirlik kazandırır.</p>
+                    <a href="products/product8.html" class="abb-card-btn">
+                        <span class="btn-text">Ürün Detayları</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="ebf_home.html" class="footer-logo">
+                    <img src="images/logo.png" alt="EBF Logo" class="site-logo-img">
+                    <span id="footerLogoText">EBF TEKNOLOJİ</span>
+                </a>
+                <p id="footerBrandText">Elektrik dağıtım şebekelerinde akıllı izleme, koruma altyapısı ve ileri düzey mühendislik çözümleri geliştiren yerli teknoloji girişimi.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-title" id="footerLinksTitle">Hızlı Menü</h4>
+                <ul class="footer-links-list">
+                    <li><a href="ebf_home.html" class="foot-home">Anasayfa</a></li>
+                    <li><a href="ebf_products.html" class="foot-products">Ürünlerimiz</a></li>
+                    <li><a href="ebf_about.html" class="foot-about">Hakkımızda</a></li>
+                    <li><a href="ebf_contact.html" class="foot-contact">İletişim</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title" id="footerContactTitle">İletişim & Konum</h4>
+                <div class="footer-contact-info">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot contact-icon-fa"></i>
+                        <div class="contact-text">
+                            <strong id="footerLabelAddr">Adres</strong>
+                            <span id="footerTextAddr">Kırıkkale Üniversitesi Teknokent, Kat: 2 No: 204, Kırıkkale / Türkiye</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone contact-icon-fa"></i>
+                        <div class="contact-text">
+                            <strong id="footerLabelPhone">Telefon</strong>
+                            <span>+90 (318) 222 00 11</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope contact-icon-fa"></i>
+                        <div class="contact-text">
+                            <strong id="footerLabelMail">E-Posta</strong>
+                            <span>info@ebfteknoloji.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <p>© 2026 EBF Teknoloji Ar-Ge ve Danışmanlık.</p>
+                <div class="footer-sublinks">
+                    <a href="#" id="footPrivacy">Gizlilik Politikası</a>
+                    <a href="#" id="footTerms">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let currentLang = localStorage.getItem('ebf_lang') || 'TR';
+
+        const flags = {
+            TR: "https://flagcdn.com/w40/tr.png",
+            EN: "https://flagcdn.com/w40/us.png"
+        };
+
+        const translations = {
+            TR: {
+                logo: "EBF TEKNOLOJİ",
+                footerLogoText: "EBF TEKNOLOJİ",
+                navHome: "Anasayfa", navProducts: "Ürünlerimiz", navAbout: "Hakkımızda", navContact: "İletişim",
+                
+                subAbout1: "Sürdürülebilir Şebeke Entegrasyonu",
+                subAbout2: "Uzman Mühendislik Kadrosu",
+                subAbout3: "İleri Düzey Donanım Tasarımı",
+
+                pageHeroTitle: "Ürünlerimiz ve Çözümlerimiz",
+                pageHeroSubtitle: "Elektrik dağıtım şebekelerinde verimliliği, güvenliği ve sürdürülebilirliği artıran yenilikçi Ar-Ge teknolojilerimizi keşfedin.",
+                btnDetailText: "Ürün Detayları",
+
+                cardTitle1: "Havai Hat İzleme Sistemi", cardDesc1: "Akım ve gerilim sensörlü Havai Hat İzleme Sistemi, orta gerilim dağıtım hatları için tasarlanmış gelişmiş bir izleme çözümüdür.",
+                cardTitle2: "Emniyet Butonu", cardDesc2: "Kesiciler için Emniyet Butonu, kesici manevraları sırasında riskleri azaltmak amacıyla tasarlanmış uzaktan kumanda cihazıdır.",
+                cardTitle3: "Termokromik Kablo Klipsleri", cardDesc3: "Termokromik klipsler, elektrik kablolarındaki aşırı ısınmayı görsel olarak tespit etmeyi sağlar. Sıcaklık kritik seviyeye ulaştığında renk değiştirir.",
+                cardTitle4: "VLF Test Sistemi", cardDesc4: "Çok Düşük Frekans (VLF) Test Sistemi, yeraltı güç kablolarının teşhisi için tasarlanmış gelişmiş bir sistemdir.",
+                cardTitle5: "Yeraltı Kablo Arıza Tespit Cihazı", cardDesc5: "Kablo Arıza Tespit Cihazı, orta gerilim yeraltı elektrik şebekelerindeki arızaların konumunu hassas bir şekilde belirlemek için geliştirilmiştir.",
+                cardTitle6: "Akü Şarj Redresörü Yönetim Sistemi", cardDesc6: "RYS-10, şebekelerde güvenilirliği, verimliliği ve izlemeyi artırmak için tasarlanmış yenilikçi bir Akü Şarj Redresörü Yönetim Sistemidir.",
+                cardTitle7: "Polimer (Kompozit) Aksiyal Aydınlatma Direkleri", cardDesc7: "Polimer Aksiyal Direkler, bakım süresini %75 oranında azaltan hafif ve dayanıklı tasarımıyla sokak aydınlatmasında devrim yaratıyor.",
+                cardTitle8: "Polimerik (Kompozit) OG Sigorta", cardDesc8: "Polimerik OG Sigorta, şebekeye gelişmiş elektriksel güvenlik, dayanıklılık ve sürdürülebilirlik kazandırır.",
+
+                footerBrandText: "Elektrik dağıtım şebekelerinde akıllı izleme, koruma altyapısı ve ileri düzey mühendislik çözümleri geliştiren yerli teknoloji girişimi.",
+                footerLinksTitle: "Hızlı Menü",
+                footerContactTitle: "İletişim & Konum",
+                footerLabelAddr: "Adres",
+                footerTextAddr: "Kırıkkale Üniversitesi Teknokent, Kat: 2 No: 204, Kırıkkale / Türkiye",
+                footerLabelPhone: "Telefon",
+                footerLabelMail: "E-Posta",
+                footPrivacy: "Gizlilik Politikası",
+                footTerms: "Kullanım Şartları"
+            },
+            EN: {
+                logo: "EBF TECHNOLOGY",
+                footerLogoText: "EBF TECHNOLOGY",
+                navHome: "Home", navProducts: "Products", navAbout: "About Us", navContact: "Contact",
+                
+                subAbout1: "Sustainable Grid Integration",
+                subAbout2: "Expert Engineering Team",
+                subAbout3: "Advanced Hardware Design",
+
+                pageHeroTitle: "Our Products and Solutions",
+                pageHeroSubtitle: "Discover our innovative R&D technologies that enhance efficiency, safety, and sustainability in electricity distribution networks.",
+                btnDetailText: "Product Details",
+
+                cardTitle1: "Overhead Line Monitoring System", cardDesc1: "The Overhead Line Monitoring System with Combined Current & Voltage Sensor is an advanced monitoring solution designed for medium voltage (MV) distribution lines.",
+                cardTitle2: "Safety Button", cardDesc2: "The Safety Button for Circuit Breakers is an advanced remote activation device designed to reduce risks during the operation of circuit breakers.",
+                cardTitle3: "Thermochromic Cable Clips", cardDesc3: "Thermochromic clips allow to visually detect overheating in electrical cables. When the temperature reaches a critical level, it changes color.",
+                cardTitle4: "VLF Test System", cardDesc4: "The Very Low Frequency (VLF) Test System is an advanced system designed for underground power cable diagnostics.",
+                cardTitle5: "Underground Cable Fault Detection Device", cardDesc5: "The Cable Fault Detection Device has been developed to accurately locate faults in medium-voltage underground electrical networks.",
+                cardTitle6: "Battery Rectifier Management System", cardDesc6: "RYS-10 is an innovative Battery Rectifier Management System, designed to enhance reliability, efficiency, and monitoring in power networks.",
+                cardTitle7: "Polymer (Composite) Axial Lighting Poles", cardDesc7: "Polymer Axial Poles revolutionize street lighting with a durable, lightweight design that cuts maintenance time by 75%.",
+                cardTitle8: "Polymeric (Composite) MV Fuse", cardDesc8: "The Polymeric MV Fuse brings enhanced electrical safety, durability, and sustainability to the distribution grid.",
+
+                footerBrandText: "Domestic technology startup developing smart monitoring, protection infrastructure, and advanced engineering solutions for electricity distribution networks.",
+                footerLinksTitle: "Quick Links",
+                footerContactTitle: "Contact & Location",
+                footerLabelAddr: "Address",
+                footerTextAddr: "Kırıkkale University Technopark, Floor: 2 No: 204, Kirikkale / Turkey",
+                footerLabelPhone: "Phone",
+                footerLabelMail: "E-Mail",
+                footPrivacy: "Privacy Policy",
+                footTerms: "Terms of Use"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('ebf_lang', lang);
+
+            document.getElementById('currentLangText').textContent = lang;
+            document.getElementById('currentFlag').src = flags[lang];
+
+            document.getElementById('logoText').textContent = translations[currentLang].logo;
+            if(document.getElementById('footerLogoText')) {
+                document.getElementById('footerLogoText').textContent = translations[currentLang].footerLogoText;
+            }
+
+            document.getElementById('pageHeroTitle').textContent = translations[currentLang].pageHeroTitle;
+            document.getElementById('pageHeroSubtitle').textContent = translations[currentLang].pageHeroSubtitle;
+            
+            document.getElementById('navHome').textContent = translations[currentLang].navHome;
+            document.getElementById('navProducts').textContent = translations[currentLang].navProducts;
+            document.getElementById('navAbout').textContent = translations[currentLang].navAbout;
+            document.getElementById('navContact').textContent = translations[currentLang].navContact;
+
+            document.getElementById('subAbout1').textContent = translations[currentLang].subAbout1;
+            document.getElementById('subAbout2').textContent = translations[currentLang].subAbout2;
+            document.getElementById('subAbout3').textContent = translations[currentLang].subAbout3;
+
+            document.querySelectorAll('.foot-home').forEach(el => el.textContent = translations[currentLang].navHome);
+            document.querySelectorAll('.foot-products').forEach(el => el.textContent = translations[currentLang].navProducts);
+            document.querySelectorAll('.foot-about').forEach(el => el.textContent = translations[currentLang].navAbout);
+            document.querySelectorAll('.foot-contact').forEach(el => el.textContent = translations[currentLang].navContact);
+
+            document.querySelectorAll('.btn-text').forEach(el => el.textContent = translations[currentLang].btnDetailText);
+
+            for(let i=1; i<=8; i++) {
+                if(document.querySelector(`.card-title-${i}`)) {
+                    document.querySelector(`.card-title-${i}`).textContent = translations[currentLang][`cardTitle${i}`];
+                    document.querySelector(`.card-desc-${i}`).textContent = translations[currentLang][`cardDesc${i}`];
+                }
+            }
+
+            document.getElementById('footerBrandText').textContent = translations[currentLang].footerBrandText;
+            document.getElementById('footerLinksTitle').textContent = translations[currentLang].footerLinksTitle;
+            document.getElementById('footerContactTitle').textContent = translations[currentLang].footerContactTitle;
+            document.getElementById('footerLabelAddr').textContent = translations[currentLang].footerLabelAddr;
+            document.getElementById('footerTextAddr').textContent = translations[currentLang].footerTextAddr;
+            document.getElementById('footerLabelPhone').textContent = translations[currentLang].footerLabelPhone;
+            document.getElementById('footerLabelMail').textContent = translations[currentLang].footerLabelMail;
+            document.getElementById('footPrivacy').textContent = translations[currentLang].footPrivacy;
+            document.getElementById('footTerms').textContent = translations[currentLang].footTerms;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>
